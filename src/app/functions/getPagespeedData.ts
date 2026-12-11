@@ -8,6 +8,7 @@ declare global {
 // Next builds the preload and dashboard routes separately. Keep their Google
 // API reservations on the process global so both routes share one pace.
 const REQUEST_INTERVAL_MS = 2_000;
+const QUOTA_RETRY_DELAY_MS = 60_000;
 
 async function waitForRequestSlot() {
   const now = Date.now();
@@ -34,28 +35,42 @@ export async function getPageSpeedData(
   urlObject.searchParams.append("category", "seo");
   urlObject.searchParams.append("strategy", strategy);
 
-  await waitForRequestSlot();
+  let res: Response;
+  for (let attempt = 0; ; attempt++) {
+    await waitForRequestSlot();
 
-  const res = await fetch(urlObject.toString(), {
-    headers: {
-      "Content-Type": "application/json",
-      cache: "force-cache",
-    },
-  });
+    res = await fetch(urlObject.toString(), {
+      headers: {
+        "Content-Type": "application/json",
+        cache: "force-cache",
+      },
+    });
 
-  if (!res.ok) {
+    if (res.ok) break;
+
     const body = await res.text();
 
     // Surface PageSpeed's own reason (e.g. "Lighthouse returned error:
-    // FAILED_DOCUMENT_REQUEST ...") so the caller's log line says why it failed
-    // instead of just that it failed.
+    // FAILED_DOCUMENT_REQUEST ...") so the caller's log line says why it failed.
     let message = "Failed to fetch data";
     try {
       message = JSON.parse(body)?.error?.message ?? message;
     } catch {
       // not JSON; keep the generic message
     }
-    throw new Error(message);
+
+    const minuteQuotaExceeded =
+      res.status === 429 || message.includes("Queries per minute");
+    if (attempt > 0 || !minuteQuotaExceeded) throw new Error(message);
+
+    const retryAfterHeader = res.headers.get("Retry-After");
+    const retryAfter =
+      retryAfterHeader === null ? NaN : Number(retryAfterHeader);
+    const delay =
+      Number.isFinite(retryAfter) && retryAfter >= 0
+        ? Math.min(retryAfter * 1_000, QUOTA_RETRY_DELAY_MS)
+        : QUOTA_RETRY_DELAY_MS;
+    await new Promise<void>((resolve) => setTimeout(resolve, delay));
   }
 
   const returnData = await res.json();
