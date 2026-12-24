@@ -10,45 +10,43 @@ export const CategoryScore = ({
   pageSpeedLink: string;
   score: number;
 }) => {
-  const getColors = (score: number) => {
+  const getColorClasses = (score: number) => {
     if (score === 0) {
       return {
-        background: "#fef2f2",
-        color: "#991b1b",
-        ring: "#ef4444",
+        background: "fill-red-50 dark:fill-red-950/70",
+        color: "fill-red-800 dark:fill-red-300",
+        ring: "stroke-red-500 dark:stroke-red-400",
       };
     }
     if (score === 100) {
       return {
-        background: "#f0fdf4",
-        color: "#166534",
-        ring: "#16a34a",
+        background: "fill-green-50 dark:fill-green-950/70",
+        color: "fill-green-800 dark:fill-green-300",
+        ring: "stroke-green-600 dark:stroke-green-500",
       };
     }
     if (score >= 90) {
       return {
-        background: "#f0fdf4",
-        color: "#166534",
-        ring: "#4ade80",
+        background: "fill-green-50 dark:fill-green-950/70",
+        color: "fill-green-800 dark:fill-green-300",
+        ring: "stroke-green-400 dark:stroke-green-400",
       };
     }
     if (score >= 50) {
       return {
-        background: "#fefce8",
-        color: "#854d0e",
-        ring: "#eab308",
+        background: "fill-yellow-50 dark:fill-yellow-950/70",
+        color: "fill-yellow-800 dark:fill-yellow-300",
+        ring: "stroke-yellow-500 dark:stroke-yellow-400",
       };
     }
-    {
-      return {
-        background: "#fef2f2",
-        color: "#991b1b",
-        ring: "#ef4444",
-      };
-    }
+    return {
+      background: "fill-red-50 dark:fill-red-950/70",
+      color: "fill-red-800 dark:fill-red-300",
+      ring: "stroke-red-500 dark:stroke-red-400",
+    };
   };
 
-  const { background, color, ring } = getColors(score);
+  const { background, color, ring } = getColorClasses(score);
 
   return (
     <>
@@ -64,7 +62,7 @@ export const CategoryScore = ({
               cx="50%"
               cy="50%"
               r="38"
-              fill={background}
+              className={background}
               initial={{
                 opacity: 0,
               }}
@@ -82,7 +80,7 @@ export const CategoryScore = ({
               cy="50%"
               r="40"
               fill="none"
-              stroke={ring}
+              className={ring}
               strokeWidth="5"
               pathLength="100"
               initial={{
@@ -103,7 +101,7 @@ export const CategoryScore = ({
               y="51%"
               textAnchor="middle"
               dominantBaseline="middle"
-              fill={color}
+              className={color}
               fontWeight="bold"
               initial={{
                 opacity: 0,

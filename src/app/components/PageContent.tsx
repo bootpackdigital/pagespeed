@@ -18,9 +18,9 @@ export const PageContent = async ({
     <div>
       <h1 className="mt-4 lg:text-4xl font-medium leading-loose text-[clamp(14px,6vw,48px)]">
         PageSpeed results for{" "}
-        <code className="p-3 rounded-md bg-gray-100">{title}</code>
+        <code className="p-3 rounded-md bg-gray-100 dark:bg-slate-900 dark:inset-ring dark:inset-ring-white/10">{title}</code>
       </h1>
-      <div className="grid gap-16 py-8 mt-4 divide-y divide-gray-300">
+      <div className="grid gap-16 py-8 mt-4 divide-y divide-gray-300 dark:divide-white/10">
         {urls.map((url, index) => {
           return (
             <PageSpeed

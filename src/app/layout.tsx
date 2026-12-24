@@ -32,7 +32,7 @@ export default function RootLayout({
           src="https://easycustomerfeedback.com/widget/2a54d40ec38f44f3bd27e1e645cc771a/embed"
           data-label="Send feedback"
           data-position="right"
-          data-color="#111827"
+          data-color="#0369a1"
         />
       </head>
       <body>

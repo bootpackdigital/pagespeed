@@ -9,7 +9,7 @@ export default async function Home() {
   const siteAverages = await getSiteAverages();
 
   return (
-    <div className="max-w-screen-2xl mx-auto prose prose-lg p-4">
+    <div className="max-w-screen-2xl mx-auto prose prose-lg dark:prose-invert p-4">
       <h1>Bootpack PageSpeed Testing</h1>
       <div className="max-w-2xl mb-8">
         <p>
@@ -27,7 +27,7 @@ export default async function Home() {
           <Link
             key={slug}
             href={`/dashboards/${slug}`}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-sky-50 text-sky-700 font-medium hover:bg-sky-100 hover:underline"
+            className="inline-flex items-center px-4 py-2 rounded-full bg-sky-50 text-sky-700 font-medium hover:bg-sky-100 hover:underline dark:bg-sky-950/60 dark:text-sky-300 dark:inset-ring dark:inset-ring-sky-400/20 dark:hover:bg-sky-900/60"
           >
             {dashboard.title}
           </Link>
