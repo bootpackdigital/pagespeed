@@ -42,10 +42,10 @@ export default async function DashboardPage({
   );
 
   return (
-    <div className="max-w-screen-2xl mx-auto prose prose-lg p-4">
+    <div className="max-w-screen-2xl mx-auto prose prose-lg dark:prose-invert p-4">
       <Link
         href="/"
-        className="inline-flex items-center text-sm font-medium text-sky-600 hover:text-sky-800 hover:underline mb-4 mt-8"
+        className="inline-flex items-center text-sm font-medium text-sky-600 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 hover:underline mb-4 mt-8"
       >
         &larr; Back to Home
       </Link>

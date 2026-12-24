@@ -5,8 +5,8 @@ import * as RechartsPrimitive from "recharts";
 
 import { cn } from "@/lib/utils";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: "", dark: ".dark" } as const;
+// Format: { THEME_NAME: CSS_RULE }
+const THEMES = { light: "", dark: "@media (prefers-color-scheme: dark)" } as const;
 
 export type ChartConfig = {
   [k in string]: {
@@ -82,20 +82,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
-${colorConfig
-  .map(([key, itemConfig]) => {
-    const color =
-      itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
-      itemConfig.color;
-    return color ? `  --color-${key}: ${color};` : null;
-  })
-  .join("\n")}
-}
-`,
-          )
+          .map(([theme]) => {
+            const declarations = colorConfig
+              .map(([key, itemConfig]) => {
+                const color =
+                  itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
+                  itemConfig.color;
+                return color ? `  --color-${key}: ${color};` : null;
+              })
+              .filter(Boolean)
+              .join("\n");
+
+            if (theme === "dark") {
+              return `@media (prefers-color-scheme: dark) {\n[data-chart=${id}] {\n${declarations}\n}\n}`;
+            }
+
+            return `[data-chart=${id}] {\n${declarations}\n}`;
+          })
           .join("\n"),
       }}
     />
@@ -175,7 +178,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "border-border/50 bg-background gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl grid min-w-[8rem] items-start",
+        "border-border/50 bg-background dark:bg-popover dark:border-white/15 gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl dark:shadow-none grid min-w-[8rem] items-start",
         className,
       )}
     >

@@ -40,7 +40,7 @@ export default async function PageSpeed({
 
   return (
     <>
-      <Link href="/" className="inline-flex items-center text-sm font-medium text-sky-600 hover:text-sky-800 hover:underline mb-4 mt-8">
+      <Link href="/" className="inline-flex items-center text-sm font-medium text-sky-600 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 hover:underline mb-4 mt-8">
         &larr; Back to Home
       </Link>
       <PageContent title={title} urls={urls} />

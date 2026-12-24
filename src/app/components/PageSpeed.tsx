@@ -82,7 +82,7 @@ const PagespeedRowHeader = ({
   return (
     <div className="grid gap-4 items-end lg:flex lg:flex-wrap lg:justify-between">
       <div className="flex justify-start gap-4 items-end lg:gap-16">
-        <h2 className="text-lg font-bold lg:text-2xl text-sky-600">
+        <h2 className="text-lg font-bold lg:text-2xl text-sky-600 dark:text-sky-400">
           <Link
             className="underline break-all underline-offset-8"
             target="_blank"
@@ -93,7 +93,7 @@ const PagespeedRowHeader = ({
         </h2>
         <div>
           <Link
-            className="flex gap-2 items-center underline text-sky-600 underline-offset-4"
+            className="flex gap-2 items-center underline text-sky-600 dark:text-sky-400 underline-offset-4"
             href={pageSpeedLink}
             target="_blank"
           >

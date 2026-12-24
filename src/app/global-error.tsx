@@ -4,13 +4,31 @@ import { useEffect } from "react";
 
 // Rendered in place of the root layout, so globals.css, the Inter font, and
 // Tailwind are unavailable. Keep all styling inline.
-const colors = {
-  text: "#111827",
-  muted: "#4b5563",
-  sky700: "#0369a1",
-  sky50: "#f0f9ff",
-  red700: "#b91c1c",
-};
+const themeStyles = `
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --primary-bg: #0369a1;
+    --primary-text: #ffffff;
+    --secondary-bg: #f0f9ff;
+    --secondary-text: #0369a1;
+    --error: #b91c1c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #020617;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary-bg: #0ea5e9;
+      --primary-text: #020617;
+      --secondary-bg: #082f49;
+      --secondary-text: #7dd3fc;
+      --error: #f87171;
+    }
+  }
+`;
 
 const pill = {
   display: "inline-flex",
@@ -46,11 +64,14 @@ export default function GlobalError({
 
   return (
     <html lang="en">
+      <head>
+        <style>{themeStyles}</style>
+      </head>
       <body
         style={{
           margin: 0,
-          background: "#ffffff",
-          color: colors.text,
+          background: "var(--bg)",
+          color: "var(--text)",
           fontFamily:
             'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
           lineHeight: 1.6,
@@ -67,7 +88,7 @@ export default function GlobalError({
               fontWeight: 600,
               letterSpacing: "0.05em",
               textTransform: "uppercase",
-              color: colors.red700,
+              color: "var(--error)",
             }}
           >
             Error
@@ -87,7 +108,7 @@ export default function GlobalError({
             load. This is usually temporary, so try again in a moment.
           </p>
           {digest && (
-            <p style={{ fontSize: "0.875rem", color: colors.muted }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--muted)" }}>
               Reference: <code>{digest}</code>
             </p>
           )}
@@ -102,7 +123,11 @@ export default function GlobalError({
             <button
               type="button"
               onClick={() => retry()}
-              style={{ ...pill, background: colors.sky700, color: "#ffffff" }}
+              style={{
+                ...pill,
+                background: "var(--primary-bg)",
+                color: "var(--primary-text)",
+              }}
             >
               Try again
             </button>
@@ -112,8 +137,8 @@ export default function GlobalError({
               href="/"
               style={{
                 ...pill,
-                background: colors.sky50,
-                color: colors.sky700,
+                background: "var(--secondary-bg)",
+                color: "var(--secondary-text)",
               }}
             >
               Back to all sites

@@ -34,10 +34,10 @@ export function PerformanceHistoryChart({
   ).toFixed(1);
 
   const colors = [
-    "oklch(0.6 0.118 184.704)",
-    "oklch(0.398 0.07 227.392)",
-    "oklch(0.828 0.189 84.429)",
-    "oklch(0.646 0.222 41.116)",
+    "var(--chart-2)",
+    "var(--chart-3)",
+    "var(--chart-4)",
+    "var(--chart-1)",
   ];
 
   return (
