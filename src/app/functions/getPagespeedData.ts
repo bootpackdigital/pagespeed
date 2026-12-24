@@ -39,12 +39,26 @@ export async function getPageSpeedData(
   for (let attempt = 0; ; attempt++) {
     await waitForRequestSlot();
 
-    res = await fetch(urlObject.toString(), {
-      headers: {
-        "Content-Type": "application/json",
-        cache: "force-cache",
-      },
-    });
+    try {
+      res = await fetch(urlObject.toString(), {
+        headers: {
+          "Content-Type": "application/json",
+          cache: "force-cache",
+        },
+      });
+    } catch (error) {
+      // The request URL carries the API key in its query string, and some
+      // runtimes (Bun) attach that URL to fetch errors. Rethrow a clean error
+      // so callers that log the raw error cannot leak the key.
+      const reason =
+        error instanceof Error ? `${error.name}: ${error.message}` : "unknown";
+      const apiKey = process.env.GOOGLE_API_KEY;
+      throw new Error(
+        `PageSpeed request failed: ${
+          apiKey ? reason.replaceAll(apiKey, "[REDACTED]") : reason
+        }`,
+      );
+    }
 
     if (res.ok) break;
 
