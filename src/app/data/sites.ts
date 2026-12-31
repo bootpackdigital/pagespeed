@@ -292,6 +292,11 @@ export const sites = {
     ],
     title: "utahwindowwellcovers.com",
   },
+  visioncleaning: {
+    baseUrl: "https://visioncleaning.net",
+    paths: ["/", "/our-services/", "/project-gallery/", "/contact-us/"],
+    title: "visioncleaning.net",
+  },
   wasatchblade: {
     baseUrl: "https://wasatchblade.com",
     paths: [

@@ -38,6 +38,7 @@ export const dashboards = {
       "lostcreekcontracting",
       "theravenspace",
       "utahmountainadventures",
+      "visioncleaning",
       "wasatchblade",
       "willowcreekcompanies",
     ] satisfies (keyof typeof sites)[],
