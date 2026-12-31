@@ -27,6 +27,7 @@ export const dashboards = {
     title: "Clients",
     siteSlugs: [
       "acceleratedep",
+      "allthewalls",
       "andrewpollardcreative",
       "blackthornsoftware",
       "crewview",

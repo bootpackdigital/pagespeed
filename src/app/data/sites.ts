@@ -9,6 +9,11 @@ export const sites = {
     paths: ["/", "/services", "/about", "/careers", "/contact"],
     title: "acceleratedep.com",
   },
+  allthewalls: {
+    baseUrl: "https://www.allthewalls.com",
+    paths: ["/", "/about-us/", "/new-products/", "/project/", "/contact-us/"],
+    title: "allthewalls.com",
+  },
   andrewpollardcreative: {
     baseUrl: "https://andrewpollardcreative.com",
     paths: ["/", "/about/", "/art/", "/dj/", "/murals/", "/ski/"],
